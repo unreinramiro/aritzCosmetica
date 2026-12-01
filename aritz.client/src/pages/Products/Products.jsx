@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axiosInstance from "../../api/axiosConfig";
 import { useSession } from "../../context/SessionContext";
-import swal from "../../utils/swal"
+import swal from "../../utils/swal";
 import BreadCrum from "../../components/BreadCrum/BreadCrum";
 import { CiSearch, CiFilter } from "react-icons/ci";
 import Filters from "./Filters/Filters";
@@ -249,7 +249,9 @@ function Products() {
             </ul>
           </aside>
 
-          <div className={`d-flex flex-column gap-4 justify-content-start ${styles.rightContainer}`}>
+          <div
+            className={`d-flex flex-column gap-4 justify-content-start ${styles.rightContainer}`}
+          >
             <div className="input-group flex-nowrap">
               <span className="input-group-text" id="addon-wrapping">
                 <CiSearch />
@@ -265,7 +267,7 @@ function Products() {
             </div>
             <div className="container">
               <div
-                className="row g-3"
+                className={`row gx-3 gy-5 gy-sm-3 ${styles.rowContainer}`}
                 //style={{ maxHeight: '600px' }}
               >
                 {filteredProducts.length <= 0 ? (
@@ -308,9 +310,13 @@ function Products() {
                             <p className="card-text">
                               ${formatPrice(producto.PRD_PRICE)}
                             </p>
+                            <p className={styles.productDescription}>
+                              {producto.PRD_DESCRIPTION}
+                            </p>
                           </div>
                           <button
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               handleAddToCart(producto.PRD_ID);
                             }}
                             className={styles.cartaAddCart}

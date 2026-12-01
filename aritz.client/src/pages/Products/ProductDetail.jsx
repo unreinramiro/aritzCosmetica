@@ -166,8 +166,10 @@ function ProductDetail() {
                 </div>
                 <div className={styles.infoContainer}>
                     <h3 className={styles.titleInfo}>{product.PRD_NAME}</h3>
-                    <b className={styles.priceInfo}>${formatPrice(product.PRD_PRICE)}</b>
-                    <p>Stock: {product.PRD_QUANTITY}</p>
+                    <div>
+                        <b className={styles.priceInfo}>${formatPrice(product.PRD_PRICE)}</b>
+                        <p>Stock: {product.PRD_QUANTITY}</p>
+                    </div>
                     <p className={styles.descInfo}>{product.PRD_DESCRIPTION}</p>
                     <button
                         className={styles.addCartInfo}
